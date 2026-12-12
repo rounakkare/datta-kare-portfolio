@@ -1,0 +1,14 @@
+﻿# OS / editor files
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/
+
+# Secrets
+.env
+.env.*
+
+# Claude local settings
+.claude/settings.local.json
+
