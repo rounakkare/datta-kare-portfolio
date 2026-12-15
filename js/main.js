@@ -1,8 +1,10 @@
 /* Datta Kare Associates, home page behaviour.
    Content lives in the data blocks below: SLIDES (hero sheet) and CATEGORIES (portfolio).
+   PROJECTS: add each one to its category as P('folder', 'Name', 'drawing kind', photos, 'details').
+   Photos go in assets/projects/<folder>/ as 1.jpg, 2.jpg ... up to 5.jpg; set photos to match.
+   With photos 0 the project shows its line drawing. Details are optional ('' for none).
    Drawing kinds: tower, stepped, school, market, health, civic, bridge, frame.
-   Leave a field as '' when it is not known; the page shows a dash or hides it.
-   Rows whose name starts with "[" are treated as placeholders and not shown. */
+   Leave a field as '' when it is not known; the page hides it. */
 (function () {
 'use strict';
 
@@ -44,70 +46,36 @@ function primeStrokes(root) {
 }
 
 /* ---------- content ---------- */
-/* HERO SLIDES: [project, place, client, year, drawing kind] */
+/* HERO SLIDES: [sector, drawing kind] */
 var SLIDES = [
- ['CD Picasso', 'Margao', 'Commonwealth Developers', '2024', 'tower'],
- ['Govt. High School', 'Bethoda, Ponda', 'GSIDC', '2014', 'school'],
- ['Vasco Fish Market', 'Vasco', 'GSUDA', '2022', 'market'],
- ['Primary Health Centre', 'Shiroda', 'GSIDC', '2016', 'health'],
- ['Sapana City', 'Margao', 'Nanu Estates', '2016', 'stepped'],
- ['CD Signature', 'Margao', 'Commonwealth Developers', '2016', 'tower'],
- ['CD Diva', 'Margao', '', '', 'stepped'],
- ['Primary Health Centre', 'Bicholim', 'GSIDC', '2009–13', 'health'],
- ['Canacona Municipality', 'Canacona', '', '', 'civic']
+ ['Residential', 'tower'],
+ ['Commercial & Industrial', 'frame'],
+ ['Institutional & Public', 'school'],
+ ['Healthcare', 'health'],
+ ['Infrastructure & Urban', 'bridge'],
+ ['Public Markets', 'market'],
+ ['Housing', 'stepped'],
+ ['Civic Buildings', 'civic']
 ];
 
-var P = function (name, meta, brief) { return { name: name, meta: meta, brief: brief }; };
-var T = function (name, place, kind) { return { name: name, place: place, kind: kind }; };
+/* P(folder, name, drawing kind, photo count, details) */
+var P = function (folder, name, kind, photos, note) {
+  return { folder: folder, name: name, kind: kind || 'frame', photos: photos || 0, note: note || '' };
+};
 var CATEGORIES = [
-{ label: 'Residential', title: 'Residential projects',
-  text: 'Apartments, housing and residential developments where structure and layout are resolved together, so buildings are economical to build and age well.',
-  tiles: [T('CD Picasso','Margao, Goa','tower'), T('CD Signature','Margao, Goa','tower'), T('Sapana City','Margao, Goa','stepped')],
-  projects: [
-   P('CD Picasso','Margao · 2024 · Commonwealth Developers','Structural and architectural design, completed in 2024.'),
-   P('CD Signature','Margao · 2016 · Commonwealth Developers','Structural design, completed in 2016.'),
-   P('CD Diva','Margao','[ADD PROJECT DETAILS]'),
-   P('Sapana City','Margao · 2016 · Nanu Estates','Structural design, completed in 2016.') ] },
-{ label: 'Commercial & Industrial', title: 'Commercial & industrial projects',
-  text: 'Commercial buildings, industrial facilities and business premises engineered for efficient spans, flexible layouts and steady construction progress.',
-  tiles: [T('IT Building','Verna, Goa','tower'), T('Factory Building','Ratnagiri','market'), T('Prefab Substation Room','Steel and PUF panel','school')],
-  projects: [
-   P('IT Building, Verna','Verna · 2014 · Panandiker Research Development','Structural design for a vertical expansion and remodelling of an existing IT building.'),
-   P('Factory building','Ratnagiri · 2022 · Aquafoods','Project consultancy for an industrial factory building.'),
-   P('Prefabricated substation room','10 m x 10 m footprint','Steel truss and PUF panel building designed to a tender scope of work.') ] },
-{ label: 'Institutional & Public', title: 'Institutional & public buildings',
-  text: 'Schools, administrative buildings and community facilities for government bodies, built to last and to budget. Several have earned recognition for concrete quality.',
-  tiles: [T('Govt. High School','Bethoda, Ponda','school'), T('Ponda Sports Complex','Ponda, Goa','civic'), T('Community Hall','Karai, Shiroda','school')],
-  projects: [
-   P('Govt. High School, Bethoda','Ponda · 2014 · GSIDC','About 4,663 m² reconstruction. Structural, architectural and project management. Recognised by ICI-Goa and UltraTech for outstanding concrete structure.'),
-   P('Ponda Sports Complex','Ponda · 2009 · IVRCL','About 1,998 m². Structural, architectural and project management consultancy.'),
-   P('Guest house, Goa Shipyard Ltd','Vasco · 2017 to 2018 · GSL','About 1,581 m² guest house for visiting foreign specialists and training providers.'),
-   P('Canacona Municipality','Canacona','[ADD PROJECT DETAILS]'),
-   P('Sanjay School for Special Education','Curchorem · In progress','Under construction, about 55% complete, planned for February 2027.'),
-   P('Community Hall at Karai','Shiroda · In progress','About 80% complete, planned for October 2026.'),
-   P('Bogmalo Panchayat','Bogmalo · In progress','Reconstruction, about 75% complete, planned for November 2026.'),
-   P('Guirdolim Panchayat','Guirdolim · In progress','At foundation stage, planned for December 2027.') ] },
-{ label: 'Healthcare', title: 'Healthcare projects',
-  text: 'Health centres, hospitals and healthcare facilities planned around patient flow, services and long service life. Several have earned recognition for concrete quality.',
-  tiles: [T('Primary Health Centre','Shiroda, Goa','health'), T('Primary Health Centre','Bicholim, Goa','health'), T('AYUSH Hospital','Margao, Goa','health')],
-  projects: [
-   P('Primary Health Centre, Shiroda','Shiroda · 2016 · GSIDC','About 3,480 m². Structural, architectural and project management. Recognised by ICI-Goa and UltraTech for outstanding concrete structure.'),
-   P('Primary Health Centre, Bicholim','Bicholim · 2009 to 2013 · GSIDC','About 3,521 m² health centre, with us as project consultant.'),
-   P('Primary Health Centre, Navelim','Navelim · 2015 to 2017 · GSIDC','About 1,165 m² health centre, with us as project consultant.'),
-   P('AYUSH Hospital, 50 beds','Margao · GSIDC','Structural, architectural and project management consultancy.') ] },
-{ label: 'Infrastructure & Urban', title: 'Infrastructure & urban development',
-  text: 'Public markets, bridges, land development, planning and related projects where load paths, durability and public use matter most.',
-  tiles: [T('Vasco Fish Market','Vasco, Goa','market'), T('Municipal Market Complex','Quepem, Goa','market'), T('Truss Bridge','Goa WRD','bridge')],
-  projects: [
-   P('Vasco Fish Market','Vasco · 2022 · GSUDA','About 2,119 m². Structural, architectural and project management consultancy.'),
-   P('Municipal Market Complex','Quepem · 2019 to 2020 · GSUDA','About 3,812 m² market complex for the Goa State Urban Development Agency.'),
-   P('Canacona Fish Market','Canacona · GSUDA area','Newer fish market project where we serve as project consultant.'),
-   P('Truss bridge for WRD Goa','2010 · Water Resources Department','Structural design of a steel truss bridge.'),
-   P('[ADD LAND DEVELOPMENT OR PLANNING PROJECT]','[Location · Year · Client]','[Short description]') ] }
+{ label: 'Residential', title: 'Residential Projects', projects: [
+] },
+{ label: 'Commercial & Industrial', title: 'Commercial & Industrial Projects', projects: [
+] },
+{ label: 'Institutional & Public', title: 'Institutional & Public Buildings', projects: [
+] },
+{ label: 'Healthcare', title: 'Healthcare Projects', projects: [
+] },
+{ label: 'Infrastructure & Urban', title: 'Infrastructure & Urban Development', projects: [
+] }
 ];
 
 var $ = function (id) { return document.getElementById(id); };
-var isPlaceholder = function (s) { return !s || s.charAt(0) === '['; };
 function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
 var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -139,8 +107,8 @@ var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
     d.className = 'slide draw';
     d.setAttribute('role', 'group');
     d.setAttribute('aria-roledescription', 'slide');
-    d.setAttribute('aria-label', (k + 1) + ' of ' + SLIDES.length + ': ' + s[0] + ', ' + s[1]);
-    d.innerHTML = drawing(s[4]);
+    d.setAttribute('aria-label', (k + 1) + ' of ' + SLIDES.length + ': ' + s[0]);
+    d.innerHTML = drawing(s[1]);
     primeStrokes(d);
     host.appendChild(d);
     return d;
@@ -159,9 +127,6 @@ var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
     requestAnimationFrame(function () { requestAnimationFrame(function () { slides[i].classList.add('is-drawn'); }); });
     $('hero-num').textContent = String(i + 1).padStart(2, '0');
     $('hero-name').textContent = s[0];
-    $('hero-place').textContent = s[1];
-    $('hero-client').textContent = s[2];
-    $('hero-year').textContent = s[3];
     /* restart the timer bar */
     bar.classList.remove('run'); void bar.offsetWidth;
     if (!reduced.matches) bar.classList.add('run');
@@ -202,16 +167,19 @@ var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
 })();
 
 /* ---------- portfolio ---------- */
+var MAX_PHOTOS = 5;
+function photoSrc(p, n) { return 'assets/projects/' + p.folder + '/' + n + '.jpg'; }
+
 (function () {
-  var sel = 0, list = $('cat-list'), panel = $('pf-panel');
+  var sel = 0, list = $('cat-list'), panel = $('pf-panel'), cards = $('cards');
 
   CATEGORIES.forEach(function (c, k) {
     var b = document.createElement('button');
     b.type = 'button';
     b.className = 'catb';
     b.setAttribute('aria-controls', 'pf-panel');
-    var n = c.projects.filter(function (p) { return !isPlaceholder(p.name); }).length;
-    b.innerHTML = '<span>' + esc(c.label) + '</span><span class="n" aria-label="' + n + ' projects">' + String(n).padStart(2, '0') + '</span>';
+    var n = c.projects.length;
+    b.innerHTML = '<span>' + esc(c.label) + '</span>' + (n ? '<span class="n" aria-label="' + n + ' projects">' + String(n).padStart(2, '0') + '</span>' : '');
     b.addEventListener('click', function () {
       if (sel === k) return;
       sel = k; paint(true);
@@ -224,19 +192,87 @@ var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
     var cat = CATEGORIES[sel];
     Array.prototype.forEach.call(list.children, function (b, k) { b.setAttribute('aria-pressed', String(k === sel)); });
     $('cat-title').textContent = cat.title;
-    $('cat-text').textContent = cat.text;
-    $('tiles').innerHTML = cat.tiles.map(function (t) {
-      return '<div class="tile">' +
-        '<span class="tile__t">' + esc(t.name) + '</span>' + drawing(t.kind) +
-        '<span class="tile__p">' + esc(t.place) + '</span></div>';
-    }).join('');
-    $('more-list').innerHTML = cat.projects.filter(function (p) { return !isPlaceholder(p.name); }).map(function (p) {
-      return '<li class="prow"><div><h4>' + esc(p.name) + '</h4>' +
-        (isPlaceholder(p.meta) ? '' : '<div class="m">' + esc(p.meta) + '</div>') + '</div>' +
-        '<p>' + (isPlaceholder(p.brief) ? '' : esc(p.brief)) + '</p></li>';
+    if (!cat.projects.length) {
+      cards.innerHTML = '<li class="cards__empty">Projects will be added here soon.</li>';
+      if (animate) { panel.classList.remove('swap'); void panel.offsetWidth; panel.classList.add('swap'); }
+      return;
+    }
+    cards.innerHTML = cat.projects.map(function (p, i) {
+      var n = Math.min(p.photos || 0, MAX_PHOTOS);
+      return '<li><button type="button" class="card' + (n ? ' card--img' : '') + '" data-i="' + i + '" aria-haspopup="dialog">' +
+        '<span class="card__media">' + (n ? '<img src="' + photoSrc(p, 1) + '" alt="" loading="lazy" decoding="async">' : drawing(p.kind)) + '</span>' +
+        '<span class="card__t">' + esc(p.name) + '</span>' +
+        (n > 1 ? '<span class="card__m"><span class="card__c mono">' + n + ' photos</span></span>' : '') +
+        '</button></li>';
     }).join('');
     if (animate) { panel.classList.remove('swap'); void panel.offsetWidth; panel.classList.add('swap'); }
   }
+
+  cards.addEventListener('click', function (e) {
+    var b = e.target.closest('.card');
+    if (b) openGallery(CATEGORIES[sel].projects[+b.dataset.i], b);
+  });
   paint(false);
+})();
+
+/* ---------- project gallery ---------- */
+var openGallery = (function () {
+  var dlg = $('gal'), track = $('gal-track'), dots = $('gal-dots'), prev = $('gal-prev'), next = $('gal-next');
+  var count = 0, cur = 0, opener = null, raf = 0;
+
+  function go(i, smooth) {
+    i = Math.max(0, Math.min(count - 1, i));
+    track.scrollTo({ left: i * track.clientWidth, behavior: smooth && !reduced.matches ? 'smooth' : 'auto' });
+    sync(i);
+  }
+  function sync(i) {
+    cur = i;
+    $('gal-n').textContent = (i + 1) + ' / ' + count;
+    prev.disabled = i === 0;
+    next.disabled = i === count - 1;
+    Array.prototype.forEach.call(dots.children, function (d, k) { d.setAttribute('aria-current', String(k === i)); });
+    Array.prototype.forEach.call(track.children, function (s, k) { s.setAttribute('aria-hidden', String(k !== i)); });
+  }
+  track.addEventListener('scroll', function () {
+    cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(function () {
+      var i = Math.round(track.scrollLeft / track.clientWidth);
+      if (i !== cur) sync(i);
+    });
+  }, { passive: true });
+  prev.addEventListener('click', function () { go(cur - 1, true); });
+  next.addEventListener('click', function () { go(cur + 1, true); });
+  dots.addEventListener('click', function (e) { var d = e.target.closest('button'); if (d) go(+d.dataset.i, true); });
+  dlg.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1, true); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1, true); }
+  });
+  $('gal-x').addEventListener('click', function () { dlg.close(); });
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+  dlg.addEventListener('close', function () {
+    document.documentElement.classList.remove('lock');
+    if (opener) opener.focus();
+  });
+  window.addEventListener('resize', function () { if (dlg.open) go(cur, false); });
+
+  return function (p, from) {
+    opener = from;
+    count = Math.max(1, Math.min(p.photos || 0, MAX_PHOTOS));
+    $('gal-t').textContent = p.name;
+    $('gal-note').textContent = p.note || '';
+    track.innerHTML = p.photos
+      ? Array.apply(null, Array(count)).map(function (_, k) {
+          return '<figure class="gal__s"><img src="' + photoSrc(p, k + 1) + '" alt="' + esc(p.name) + ' — image ' + (k + 1) + ' of ' + count + '"' + (k ? ' loading="lazy"' : '') + ' decoding="async"></figure>';
+        }).join('')
+      : '<figure class="gal__s gal__s--dwg">' + drawing(p.kind) + '<figcaption>Photographs of this project will be added soon.</figcaption></figure>';
+    dots.innerHTML = count > 1 ? Array.apply(null, Array(count)).map(function (_, k) {
+      return '<button type="button" data-i="' + k + '" aria-label="Image ' + (k + 1) + '"></button>';
+    }).join('') : '';
+    dlg.classList.toggle('gal--one', count < 2);
+    document.documentElement.classList.add('lock');
+    dlg.showModal();
+    go(0, false);
+    track.focus({ preventScroll: true });
+  };
 })();
 })();
