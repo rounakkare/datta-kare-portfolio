@@ -95,7 +95,7 @@ ul{padding:0;list-style:none}
 .hero h1{font-size:clamp(40px,3.8vw,72px);line-height:1.04;letter-spacing:-.02em}
 .hero h1>span,.hero h1>em{display:block;white-space:nowrap}
 .hero h1 em{font-style:italic;color:var(--blue)}
-.kicker{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);margin-bottom:-12px}
+.kicker{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);margin-bottom:-12px}
 .disc{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}
 .disc li{font-size:14px;padding:6px 12px;border:1px solid currentColor;border-radius:999px;color:var(--blue)}
 .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:4px}
