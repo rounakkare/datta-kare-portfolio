@@ -96,8 +96,12 @@ ul{padding:0;list-style:none}
 .hero h1>span,.hero h1>em{display:block;white-space:nowrap}
 .hero h1 em{font-style:italic;color:var(--blue)}
 .kicker{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);margin-bottom:-12px}
-.disc{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}
-.disc li{font-size:14px;padding:6px 12px;border:1px solid currentColor;border-radius:999px;color:var(--blue)}
+.hfacts{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:0;margin:0;padding-top:24px;border-top:1px solid var(--line,#e4e6ea)}
+.hfacts>div{padding-right:28px;margin-right:28px;border-right:1px solid var(--line,#e4e6ea)}
+.hfacts>div:last-child{border-right:0;margin-right:0;padding-right:0}
+.hfacts dt{font-size:clamp(34px,3vw,44px);line-height:1;color:var(--ink)}
+.hfacts dd{margin:8px 0 0;font-size:14px;line-height:1.35;color:var(--muted,#5b606b);max-width:13em}
+@media (max-width:520px){.hfacts>div{padding-right:16px;margin-right:16px}.hfacts dd{font-size:13px}}
 .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:4px}
 
 /* drawing sheet: the one bright element */
