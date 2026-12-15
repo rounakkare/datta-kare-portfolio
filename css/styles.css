@@ -264,6 +264,7 @@ html.lock{overflow:hidden}
 /* ---------- footer ---------- */
 .ft{background:var(--d0);color:var(--d-ink)}
 .ft__g{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,.6fr);gap:40px clamp(32px,5vw,80px);padding-top:clamp(72px,8vw,112px);padding-bottom:clamp(56px,6vw,88px)}
+.ft__logo{display:block;width:auto;height:56px;margin-bottom:20px;filter:invert(1)}
 .ft__name h2{font-size:clamp(38px,4.4vw,64px);line-height:1;letter-spacing:-.02em}
 .ft__name p{margin-top:16px;font-size:16px;color:var(--d-text);max-width:30em}
 .ft__col{display:flex;flex-direction:column;gap:8px}
