@@ -96,7 +96,6 @@ ul{padding:0;list-style:none}
 .hero h1>span,.hero h1>em{display:block;white-space:nowrap}
 .hero h1 em{font-style:italic;color:var(--blue)}
 .kicker{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);margin-bottom:-12px}
-.what{max-width:30em;padding-top:24px;border-top:1px solid var(--line);font-size:17px;line-height:1.6;color:var(--text)}
 .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:4px}
 
 /* drawing sheet: the one bright element */
