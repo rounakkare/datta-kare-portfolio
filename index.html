@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css?v=10">
+<link rel="stylesheet" href="css/styles.css?v=12">
 </head>
 <body>
 <a class="skip" href="#main">Skip to Content</a>
@@ -29,7 +29,7 @@
       <a href="#about">About</a>
       <a href="#projects">Projects</a>
       <a href="#services">Services</a>
-      <a href="#contact">Contact</a>
+      <a href="#contact" data-contact>Contact</a>
     </nav>
     <a class="btn btn--p nav__cta" href="#projects">View Projects</a>
     <button class="menu-b" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span><span></span></button>
@@ -41,7 +41,7 @@
     <a href="#about">About</a>
     <a href="#projects">Projects</a>
     <a href="#services">Services</a>
-    <a href="#contact">Contact</a>
+    <a href="#contact" data-contact>Contact</a>
   </nav>
   <a class="btn btn--light menu__cta" href="#projects">View Projects</a>
 </div>
@@ -57,7 +57,7 @@
       <div class="actions enter" style="--i:2">
         <a class="btn btn--p" href="#projects">View Projects <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
         <a class="btn btn--g" href="#services">Our Services</a>
-        <a class="btn btn--g" href="#contact">Contact Us</a>
+        <a class="btn btn--g" href="#contact" data-contact aria-haspopup="dialog">Contact Us</a>
       </div>
     </div>
 
@@ -175,6 +175,7 @@
       <img class="ft__logo" src="assets/logo.png" alt="" width="600" height="364" loading="lazy">
       <h2 class="serif">Datta Kare Associates</h2>
       <p>Architectural and Structural Engineering Consultants. Independent Practice Since 1996.</p>
+      <a class="btn ft__btn" href="#contact" data-contact aria-haspopup="dialog">Contact Us</a>
     </div>
     <div class="ft__col">
       <h3>Office</h3>
@@ -198,6 +199,18 @@
 </footer>
 
 <!-- PROJECT GALLERY -->
+<dialog id="ct" class="ct" aria-labelledby="ct-t">
+  <div class="ct__top">
+    <h3 id="ct-t" class="serif">Contact Us</h3>
+    <button class="ct__x" type="button" id="ct-x" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button>
+  </div>
+  <ul class="ct__list">
+    <li><a href="tel:+917875131618"><span>Phone</span><b>+91 78751 31618</b></a></li>
+    <li><a href="mailto:dattakare@gmail.com"><span>Email</span><b>dattakare@gmail.com</b></a></li>
+    <li><a href="https://share.google/pPBoR54Xj3tnfdy4w" target="_blank" rel="noopener"><span>Office</span><b>Malbhat, Margao, Goa 403601</b></a></li>
+  </ul>
+</dialog>
+
 <dialog id="gal" class="gal" aria-labelledby="gal-t">
   <div class="gal__top">
     <div class="gal__id">
@@ -217,6 +230,6 @@
   </div>
 </dialog>
 
-<script src="js/main.js?v=5"></script>
+<script src="js/main.js?v=11"></script>
 </body>
 </html>

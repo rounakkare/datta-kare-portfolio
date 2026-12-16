@@ -275,4 +275,29 @@ var openGallery = (function () {
     track.focus({ preventScroll: true });
   };
 })();
+
+/* ---------- Contact panel ---------- */
+(function () {
+  var dlg = document.getElementById('ct');
+  if (!dlg || !dlg.showModal) return;
+  var opener = null;
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('[data-contact]');
+    if (!a) return;
+    e.preventDefault();
+    opener = a;
+    document.documentElement.classList.add('lock');
+    dlg.showModal();
+  });
+  document.getElementById('ct-x').addEventListener('click', function () { dlg.close(); });
+  dlg.addEventListener('click', function (e) {
+    if (e.target !== dlg) return;
+    var r = dlg.getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dlg.close();
+  });
+  dlg.addEventListener('close', function () {
+    document.documentElement.classList.remove('lock');
+    if (opener && opener.offsetParent) opener.focus({ preventScroll: true });
+  });
+})();
 })();
