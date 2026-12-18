@@ -1,5 +1,5 @@
 /* Datta Kare Associates, home page behaviour.
-   Content lives in the data blocks below: SLIDES (hero sheet) and CATEGORIES (portfolio).
+   Content lives in the data blocks below: projects, SLIDES (hero photos) and CATEGORIES (portfolio).
    PROJECTS: add each one to its category as P('folder', 'Name', 'drawing kind', photos, 'details').
    Photos go in assets/projects/<folder>/ as 1.jpg, 2.jpg ... up to 5.jpg; set photos to match.
    With photos 0 the project shows its line drawing. Details are optional ('' for none).
@@ -46,35 +46,43 @@ function primeStrokes(root) {
 }
 
 /* ---------- content ---------- */
-/* HERO SLIDES: [sector, drawing kind] */
-var SLIDES = [
- ['Residential', 'tower'],
- ['Commercial & Industrial', 'frame'],
- ['Institutional & Public', 'school'],
- ['Healthcare', 'health'],
- ['Infrastructure & Urban', 'bridge'],
- ['Public Markets', 'market'],
- ['Housing', 'stepped'],
- ['Civic Buildings', 'civic']
-];
-
 /* P(folder, name, drawing kind, photo count, details) */
 var P = function (folder, name, kind, photos, note) {
   return { folder: folder, name: name, kind: kind || 'frame', photos: photos || 0, note: note || '' };
 };
+
+var WAREHOUSE = P('industrial-warehouse', 'Industrial Warehouse, Verna', 'frame', 3,
+  'A 22,500 sq.m built-up industrial warehouse, with truck loading docks along its length and glazed office blocks at the front.');
+var SAPANA = P('sapana-landmark', 'Sapana Landmark', 'tower', 2,
+  'A residential and commercial development for Nanu Estates: shops and offices on the lower floors, with apartments above.');
+
+/* HERO SLIDES: [project, photo number, label, value] */
+var SLIDES = [
+ [WAREHOUSE, 1, 'Built-Up Area', '22,500 sq.m'],
+ [SAPANA, 1, 'Type', 'Residential & Commercial'],
+ [WAREHOUSE, 2, 'Built-Up Area', '22,500 sq.m'],
+ [SAPANA, 2, 'Type', 'Residential & Commercial']
+];
+
 var CATEGORIES = [
 { label: 'Residential', title: 'Residential Projects', projects: [
+  SAPANA
 ] },
 { label: 'Commercial & Industrial', title: 'Commercial & Industrial Projects', projects: [
+  WAREHOUSE
 ] },
 { label: 'Institutional & Public', title: 'Institutional & Public Buildings', projects: [
+  P('govt-high-school-bethoda', 'Government High School, Bethoda', 'school', 1, 'Award for Outstanding Concrete Structure, ICI-Goa and UltraTech.')
 ] },
 { label: 'Healthcare', title: 'Healthcare Projects', projects: [
+  P('phc-shiroda', 'Primary Health Centre, Shiroda', 'health', 1, 'Award for Outstanding Concrete Structure, ICI-Goa and UltraTech.')
 ] },
 { label: 'Infrastructure & Urban', title: 'Infrastructure & Urban Development', projects: [
 ] }
 ];
 
+var MAX_PHOTOS = 5;
+function photoSrc(p, n) { return 'assets/projects/' + p.folder + '/' + n + '.jpg'; }
 var $ = function (id) { return document.getElementById(id); };
 function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
 var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -104,12 +112,11 @@ var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   var slides = SLIDES.map(function (s, k) {
     var d = document.createElement('div');
-    d.className = 'slide draw';
+    d.className = 'slide';
     d.setAttribute('role', 'group');
     d.setAttribute('aria-roledescription', 'slide');
-    d.setAttribute('aria-label', (k + 1) + ' of ' + SLIDES.length + ': ' + s[0]);
-    d.innerHTML = drawing(s[1]);
-    primeStrokes(d);
+    d.setAttribute('aria-label', (k + 1) + ' of ' + SLIDES.length + ': ' + s[0].name);
+    d.innerHTML = '<img src="' + photoSrc(s[0], s[1]) + '" alt="' + esc(s[0].name) + '"' + (k ? ' loading="lazy"' : '') + ' decoding="async">';
     host.appendChild(d);
     return d;
   });
@@ -123,10 +130,10 @@ var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
       el.setAttribute('aria-hidden', String(!on));
       if (!on) el.classList.remove('is-drawn');
     });
-    /* restart the line drawing on the new slide */
-    requestAnimationFrame(function () { requestAnimationFrame(function () { slides[i].classList.add('is-drawn'); }); });
     $('hero-num').textContent = String(i + 1).padStart(2, '0');
-    $('hero-name').textContent = s[0];
+    $('hero-name').textContent = s[0].name;
+    $('hero-k').textContent = s[2];
+    $('hero-v').textContent = s[3];
     /* restart the timer bar */
     bar.classList.remove('run'); void bar.offsetWidth;
     if (!reduced.matches) bar.classList.add('run');
@@ -145,6 +152,7 @@ var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   $('hero-prev').addEventListener('click', function () { go(i - 1); });
   $('hero-next').addEventListener('click', function () { go(i + 1); });
   $('hero-pause').addEventListener('click', function () { userPaused = !userPaused; sync(); });
+  $('hero-open').addEventListener('click', function () { openGallery(SLIDES[i][0], this); });
   sheet.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { hover = true; sync(); } });
   sheet.addEventListener('pointerleave', function () { hover = false; sync(); });
   sheet.addEventListener('focusin', function () { focus = true; sync(); });
@@ -167,8 +175,6 @@ var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
 })();
 
 /* ---------- portfolio ---------- */
-var MAX_PHOTOS = 5;
-function photoSrc(p, n) { return 'assets/projects/' + p.folder + '/' + n + '.jpg'; }
 
 (function () {
   var sel = 0, list = $('cat-list'), panel = $('pf-panel'), cards = $('cards');

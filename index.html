@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Datta Kare Associates · Architectural and Structural Engineering Consultants</title>
-<meta name="description" content="Architectural and Structural Engineering Consultants since 1996. Structural design, design review, value engineering and project management for schools, hospitals, markets, bridges, housing and industrial buildings.">
+<meta name="description" content="Architectural and Structural Engineering Consultants since 1996. Factory and warehouse layouts, industrial buildings, structural design and project management for manufacturers, private developers and government bodies.">
 <meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Datta Kare Associates">
@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css?v=12">
+<link rel="stylesheet" href="css/styles.css?v=14">
 </head>
 <body>
 <a class="skip" href="#main">Skip to Content</a>
@@ -60,18 +60,20 @@
       </div>
     </div>
 
-    <div class="sheet enter" style="--i:1" role="region" aria-roledescription="carousel" aria-label="Sectors we work in">
+    <div class="sheet sheet--photo enter" style="--i:1" role="region" aria-roledescription="carousel" aria-label="Featured projects">
       <div class="sheet__draw" id="hero-slides" aria-live="polite"></div>
+      <button class="sheet__open" type="button" id="hero-open" aria-haspopup="dialog">View Project</button>
       <div class="sheet__block">
         <dl class="tb" id="hero-tb">
-          <div class="tb__name"><dt>Sector</dt><dd id="hero-name"></dd></div>
+          <div class="tb__name"><dt>Featured Project</dt><dd id="hero-name"></dd></div>
+          <div><dt id="hero-k"></dt><dd id="hero-v"></dd></div>
         </dl>
         <div class="sheet__ctl">
-          <span class="mono sheet__no"><span id="hero-num">01</span> / <span id="hero-total">08</span></span>
+          <span class="mono sheet__no"><span id="hero-num">01</span> / <span id="hero-total">04</span></span>
           <span class="sheet__bar" aria-hidden="true"><i id="hero-bar"></i></span>
           <button class="ar" type="button" id="hero-pause" aria-label="Pause slideshow"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-pause" d="M5.5 3.5v9M10.5 3.5v9"/><path class="i-play" d="M5 3l8 5-8 5z"/></svg></button>
-          <button class="ar" type="button" id="hero-prev" aria-label="Previous sector"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg></button>
-          <button class="ar" type="button" id="hero-next" aria-label="Next sector"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></button>
+          <button class="ar" type="button" id="hero-prev" aria-label="Previous image"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg></button>
+          <button class="ar" type="button" id="hero-next" aria-label="Next image"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></button>
         </div>
       </div>
     </div>
@@ -165,6 +167,28 @@
   </div>
 </section>
 
+<!-- PROCESS -->
+<section id="process" class="ind">
+  <div class="wrap">
+    <div class="ind__head">
+      <div>
+        <p class="ind__k mono">From Plot to Handover</p>
+        <h2 class="serif h2">Planning a New Building?</h2>
+      </div>
+      <p class="ind__lead">We take projects from an empty plot to a finished building. Planning, architecture, structure and site work, handled by one team.</p>
+    </div>
+    <ol class="steps">
+      <li><span class="mono">01</span><h3 class="serif">Site &amp; Layout Planning</h3><p>Planned around how the building will be used: movement, access, services and room to grow.</p></li>
+      <li><span class="mono">02</span><h3 class="serif">Architecture</h3><p>Buildings designed to work well, look right and suit their setting.</p></li>
+      <li><span class="mono">03</span><h3 class="serif">Structural Design</h3><p>Steel and concrete structures designed to be safe and economical to build.</p></li>
+      <li><span class="mono">04</span><h3 class="serif">Site to Handover</h3><p>Contractors, schedules and building services coordinated on site until the building is ready to use.</p></li>
+    </ol>
+    <div class="ind__foot">
+      <p class="ind__trust"><span>Have a project in mind?</span> Tell us what you are planning.</p>
+      <a class="btn btn--p" href="#contact" data-contact aria-haspopup="dialog">Discuss Your Project</a>
+    </div>
+  </div>
+</section>
 </main>
 
 <!-- CONTACT / FOOTER -->
@@ -229,6 +253,6 @@
   </div>
 </dialog>
 
-<script src="js/main.js?v=11"></script>
+<script src="js/main.js?v=14"></script>
 </body>
 </html>
